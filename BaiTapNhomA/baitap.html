@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body {
+            padding: 150px;
+            text-align: center;
+            background-color: #0d0e15;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .header { 
+            color: white; 
+        }
+        .heading-1 { 
+            margin-bottom: 18px; 
+        }
+        .section {
+            width: 50%;
+            padding: 25px;
+            margin: 30px auto;
+            background-color: #15171d;
+            border: 1px solid whitesmoke;
+            border-radius: 6px;
+            line-height: 40px;
+        }
+        .live { 
+            color: #5c5e69; 
+            text-align: left; 
+            margin-bottom: 20px; 
+        }
+        .all-button {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;       
+            gap: 10px;
+            width: 440px;          
+            margin: 0 auto;        
+        }
+        .btn {
+            padding: 15px 20px;
+            border-radius: 5px;
+            flex: 0 0 calc(50% - 5px); 
+            box-sizing: border-box;
+            cursor: pointer;
+            font-weight: bold;
+            border: none;
+        }
+        #btn-1 { 
+            background-color: rgb(159, 216, 159); 
+            color: rgb(1, 118, 1); 
+        }
+        #btn-2 { 
+            background-color: rgb(224, 163, 163); 
+            color: red; 
+        }
+        #btn-3 { 
+            background-color: rgb(138, 138, 247); 
+            color: rgb(0, 0, 244); 
+        }
+        #btn-4 { 
+            background-color: rgb(238, 238, 129); 
+            color: rgb(132, 132, 6); 
+        }
+
+        #toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 9999;
+        }
+
+        .toast {
+            width: 350px;
+            padding: 15px;
+            background-color: #1a1a1a;
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            border-left: 5px solid;
+            position: relative;
+            overflow: hidden;
+            transition: 0.2s; 
+            transform: translateX(120%); 
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.3);
+            transition: 4s linear;
+        }
+
+        .toast.success { 
+            border-left-color: #2ecc71; 
+        }
+        .toast.success .progress-bar { 
+            background-color: #2ecc71; 
+        }
+
+        .toast.error { 
+            border-left-color: #e74c3c; 
+        }
+        .toast.error .progress-bar { 
+            background-color: #e74c3c; 
+        }
+
+        .toast.info { 
+            border-left-color: #3498db; 
+        }
+        .toast.info .progress-bar { 
+            background-color: #3498db; 
+        }
+
+        .toast.warning { 
+            border-left-color: #f1c40f; 
+        }
+        .toast.warning .progress-bar { 
+            background-color: #f1c40f; 
+        }
+
+        .toast-content { 
+            margin-left: 12px; 
+            text-align: left; 
+            line-height: 20px; 
+        }
+        .toast-title { 
+            font-weight: bold; 
+            display: block; 
+        }
+        .toast-msg { 
+            font-size: 14px; 
+            color: #bbb; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1 class="heading-1">K25_CNTT_HN</h1>
+        <h2>Toast Notification System</h2>
+    </div>
+
+    <section class="section">
+        <div class="live"> <span style="color: green; margin-right: 10px;">• </span>LIVE DEMO - TRIGGER TOASTS</div>
+        <div class="all-button">
+            <button class="btn" id="btn-1">✅ Success</button>
+            <button class="btn" id="btn-2">❌ Error</button>
+            <button class="btn" id="btn-3">ℹ️ Info</button>
+            <button class="btn" id="btn-4">⚠️ Warning</button>
+        </div>
+    </section>
+
+    <div id="toast-container"></div>
+
+    <script>
+    const showToast = (type) => {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        
+        //phần này em tham khảo thêm để chống tràn viewport ạ
+        const MAX_TOASTS = 6;
+        if (container.children.length >= MAX_TOASTS) {
+            container.removeChild(container.firstChild);
+        }
+
+        toast.className = `toast ${type}`;
+
+        let title = "";
+        let message = "";
+        let icon = "";
+
+        if (type === 'success') {
+            icon = "✅";
+            title = "Thành công!";
+            message = "Bài viết đã được lưu thành công";
+        } else if (type === 'error') {
+            icon = "❌";
+            title = "Có lỗi xảy ra";
+            message = "Không thể kết nối máy chủ. Vui lòng thử lại";
+        } else if (type === 'info') {
+            icon = "ℹ️";
+            title = "Thông tin";
+            message = "Hệ thống sẽ bảo trì lúc 23:00 tối nay";
+        } else if (type === 'warning') {
+            icon = "⚠️";
+            title = "Cảnh báo";
+            message = "Phiên đăng nhập sắp hết hạn sau 5 phút";
+        }
+
+        toast.innerHTML = `
+            <div style="font-size: 20px;">${icon}</div>
+            <div class="toast-content">
+                <span class="toast-title">${title}</span>
+                <span class="toast-msg">${message}</span>
+            </div>
+            <div class="progress-bar"></div>
+        `;
+
+        container.appendChild(toast);
+
+        setTimeout(() => {
+            toast.style.transform = "translateX(0)";
+            toast.style.opacity = "1";
+            
+            const bar = toast.querySelector('.progress-bar');
+            bar.style.width = "0";
+        }, 100);
+
+        setTimeout(() => {
+            toast.style.transform = "translateX(120%)";
+            toast.style.opacity = "0";
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 500);
+        }, 4000);
+    };
+
+    const btn1Element = document.getElementById('btn-1');
+    const btn2Element = document.getElementById('btn-2');
+    const btn3Element = document.getElementById('btn-3');
+    const btn4Element = document.getElementById('btn-4');
+
+    btn1Element.onclick = () => showToast('success');
+    btn2Element.onclick = () => showToast('error');
+    btn3Element.onclick = () => showToast('info');
+    btn4Element.onclick = () => showToast('warning');
+</script>
+</body>
+</html>
